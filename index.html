@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TezTaom — Premium ovqat yetkazib berish</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- LOADING SCREEN -->
+  <div id="loader">
+    <div class="loader-spinner"></div>
+    <p>TezTaom</p>
+  </div>
+
+  <!-- ===== NAVBAR ===== -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-wrapper">
+      <a href="#home" class="logo"><i class="fas fa-utensils"></i> TezTaom</a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#home" class="nav-link active">Asosiy</a>
+        <a href="#categories-page" class="nav-link">Kategoriyalar</a>
+        <a href="#foods-page" class="nav-link">Taomlar</a>
+        <a href="#recipes-page" class="nav-link">Retseptlar</a>
+        <a href="#restaurants-page" class="nav-link">Restoranlar</a>
+        <a href="#offers-page" class="nav-link">Aksiyalar</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></button>
+        <button class="icon-btn" id="searchToggle"><i class="fas fa-search"></i></button>
+        <button class="icon-btn" id="cartToggle"><i class="fas fa-shopping-bag"></i><span class="badge" id="cartBadge">0</span></button>
+        <button class="icon-btn" id="wishlistToggle"><i class="fas fa-heart"></i><span class="badge" id="wishlistBadge">0</span></button>
+        <button class="icon-btn" id="notificationToggle"><i class="fas fa-bell"></i><span class="badge" id="notifBadge">3</span></button>
+        <button class="icon-btn profile-btn" id="profileToggle"><i class="fas fa-user-circle"></i></button>
+        <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== SEARCH MODAL ===== -->
+  <div class="modal-overlay" id="searchModal">
+    <div class="modal-content search-modal">
+      <div class="modal-header">
+        <h3><i class="fas fa-search"></i> Qidiruv</h3>
+        <button class="modal-close" data-modal="searchModal">&times;</button>
+      </div>
+      <div class="search-modal-body">
+        <input type="text" id="modalSearchInput" placeholder="Taom nomi..." autofocus />
+        <div id="modalSearchResults" class="modal-search-results"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== CART MODAL ===== -->
+  <div class="modal-overlay" id="cartModal">
+    <div class="modal-content cart-modal">
+      <div class="modal-header">
+        <h3><i class="fas fa-shopping-bag"></i> Savatcha</h3>
+        <button class="modal-close" data-modal="cartModal">&times;</button>
+      </div>
+      <div class="cart-body" id="cartBody">
+        <div class="cart-empty">🛒 Savatcha bo'sh</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== WISHLIST MODAL ===== -->
+  <div class="modal-overlay" id="wishlistModal">
+    <div class="modal-content wishlist-modal">
+      <div class="modal-header">
+        <h3><i class="fas fa-heart"></i> Sevimlilar</h3>
+        <button class="modal-close" data-modal="wishlistModal">&times;</button>
+      </div>
+      <div class="wishlist-body" id="wishlistBody">
+        <div class="wishlist-empty">❤️ Sevimlilar ro'yxati bo'sh</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== NOTIFICATION MODAL ===== -->
+  <div class="modal-overlay" id="notificationModal">
+    <div class="modal-content notif-modal">
+      <div class="modal-header">
+        <h3><i class="fas fa-bell"></i> Bildirishnomalar</h3>
+        <button class="modal-close" data-modal="notificationModal">&times;</button>
+      </div>
+      <div class="notif-body" id="notifBody">
+        <div class="notif-item"><i class="fas fa-tag" style="color:#f97316;"></i> <span>Yangi chegirma: PIZZA15</span><small>2 soat oldin</small></div>
+        <div class="notif-item"><i class="fas fa-truck" style="color:#22c55e;"></i> <span>Buyurtmangiz yo'lda!</span><small>1 kun oldin</small></div>
+        <div class="notif-item"><i class="fas fa-star" style="color:#fbbf24;"></i> <span>Yangi retsept qo'shildi</span><small>3 kun oldin</small></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PROFILE MODAL ===== -->
+  <div class="modal-overlay" id="profileModal">
+    <div class="modal-content profile-modal">
+      <div class="modal-header">
+        <h3><i class="fas fa-user-circle"></i> Profil</h3>
+        <button class="modal-close" data-modal="profileModal">&times;</button>
+      </div>
+      <div class="profile-body" id="profileBody">
+        <div class="profile-tabs">
+          <button class="profile-tab active" data-tab="login">Kirish</button>
+          <button class="profile-tab" data-tab="register">Ro'yxatdan o'tish</button>
+          <button class="profile-tab" data-tab="orders">Buyurtmalar</button>
+        </div>
+        <div class="profile-content">
+          <div class="profile-panel active" id="tab-login">
+            <form id="loginForm">
+              <input type="email" placeholder="Email" required />
+              <input type="password" placeholder="Parol" required />
+              <button type="submit" class="btn-primary" style="width:100%;justify-content:center;">Kirish</button>
+            </form>
+          </div>
+          <div class="profile-panel" id="tab-register">
+            <form id="registerForm">
+              <input type="text" placeholder="Ism" required />
+              <input type="email" placeholder="Email" required />
+              <input type="password" placeholder="Parol" required />
+              <input type="password" placeholder="Parolni tasdiqlang" required />
+              <button type="submit" class="btn-primary" style="width:100%;justify-content:center;">Ro'yxatdan o'tish</button>
+            </form>
+          </div>
+          <div class="profile-panel" id="tab-orders">
+            <div class="order-item"><i class="fas fa-check-circle" style="color:#22c55e;"></i> <span>Margherita Pizza</span> <span class="order-price">$45</span> <small>2 kun oldin</small></div>
+            <div class="order-item"><i class="fas fa-check-circle" style="color:#22c55e;"></i> <span>Double Burger</span> <span class="order-price">$38</span> <small>5 kun oldin</small></div>
+            <div class="order-item"><i class="fas fa-clock" style="color:#f59e0b;"></i> <span>Sushi Set</span> <span class="order-price">$65</span> <small>Yetkazilmoqda</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== FOOD DETAIL MODAL ===== -->
+  <div class="modal-overlay" id="foodDetailModal">
+    <div class="modal-content food-detail-modal">
+      <div class="modal-header">
+        <h3 id="detailTitle">Taom</h3>
+        <button class="modal-close" data-modal="foodDetailModal">&times;</button>
+      </div>
+      <div class="food-detail-body" id="foodDetailBody"></div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- ===== PAGE: HOME ===== -->
+  <!-- ============================================================ -->
+  <section class="page active" id="home">
+    <div class="hero">
+      <div class="hero-overlay"></div>
+      <div class="hero-bg-pattern"></div>
+      <div class="container hero-content">
+        <div class="hero-text">
+          <span class="hero-badge">✨ Yangi mavsum</span>
+          <h1>Bugun <span>nima</span> yegingiz keladi?</h1>
+          <p class="hero-sub">Eng yaxshi taomlar, tez yetkazib berish va ajoyib narxlar — bir ilovada.</p>
+          <div class="hero-search-box" onclick="document.getElementById('searchToggle').click()">
+            <i class="fas fa-search"></i>
+            <span>Qidiring...</span>
+          </div>
+          <div class="hero-cta">
+            <button class="btn-primary" data-page="foods-page"><i class="fas fa-bolt"></i> Buyurtma berish</button>
+            <button class="btn-outline" data-page="recipes-page"><i class="fas fa-play-circle"></i> Retseptlar</button>
+          </div>
+        </div>
+        <div class="hero-floating">
+          <div class="float-img" style="animation-delay:0s;" data-food="1"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=150&h=150&fit=crop&crop=center" alt="Pizza" /></div>
+          <div class="float-img" style="animation-delay:1.2s;" data-food="2"><img src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=150&h=150&fit=crop&crop=center" alt="Burger" /></div>
+          <div class="float-img" style="animation-delay:0.6s;" data-food="4"><img src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=150&h=150&fit=crop&crop=center" alt="Sushi" /></div>
+        </div>
+      </div>
+    </div>
+    <section class="section stats-section">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-item"><span class="stat-number" data-target="150">0</span><p>Taomlar</p></div>
+          <div class="stat-item"><span class="stat-number" data-target="45">0</span><p>Restoranlar</p></div>
+          <div class="stat-item"><span class="stat-number" data-target="3200">0</span><p>Buyurtmalar</p></div>
+          <div class="stat-item"><span class="stat-number" data-target="1240">0</span><p>Baxtli mijozlar</p></div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ===== PAGE: CATEGORIES ===== -->
+  <section class="page" id="categories-page">
+    <div class="page-header"><div class="container"><h1>Kategoriyalar</h1><p>Kategoriyani tanlang va mos taomlarni ko'ring</p></div></div>
+    <div class="section"><div class="container"><div class="category-grid-full" id="categoryGridFull"></div></div></div>
+  </section>
+
+  <!-- ===== PAGE: FOODS ===== -->
+  <section class="page" id="foods-page">
+    <div class="page-header">
+      <div class="container">
+        <h1 id="foodsPageTitle">Barcha Taomlar</h1>
+        <p id="foodsPageSub">Eng mazali va sifatli taomlar</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="container">
+        <div class="category-filter" id="categoryFilter"></div>
+        <div class="food-grid-full" id="foodGridFull"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PAGE: RECIPES ===== -->
+  <section class="page" id="recipes-page">
+    <div class="page-header"><div class="container"><h1>Retseptlar</h1><p>Oshxonangizda tayyorlashingiz mumkin bo'lgan ajoyib retseptlar</p></div></div>
+    <div class="section"><div class="container"><div class="recipe-grid-full" id="recipeGridFull"></div></div></div>
+  </section>
+
+  <!-- ===== PAGE: RESTAURANTS ===== -->
+  <section class="page" id="restaurants-page">
+    <div class="page-header"><div class="container"><h1>Restoranlar</h1><p>Eng yaxshi restoranlar biz bilan</p></div></div>
+    <div class="section"><div class="container"><div class="restaurant-grid-full" id="restaurantGridFull"></div></div></div>
+  </section>
+
+  <!-- ===== PAGE: OFFERS ===== -->
+  <section class="page" id="offers-page">
+    <div class="page-header"><div class="container"><h1>Aksiyalar & Kuponlar</h1><p>Maxsus chegirmalar va takliflar</p></div></div>
+    <div class="section"><div class="container"><div class="offer-grid-full" id="offerGridFull"></div></div></div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="logo"><i class="fas fa-utensils"></i> TezTaom</a>
+        <p>Eng yaxshi taomlar, tez yetkazib berish.</p>
+        <div class="social"><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-telegram"></i></a><a href="#"><i class="fab fa-youtube"></i></a><a href="#"><i class="fab fa-facebook"></i></a></div>
+      </div>
+      <div class="footer-links"><h4>TezTaom</h4><a href="#home" class="nav-link">Asosiy</a><a href="#foods-page" class="nav-link">Taomlar</a><a href="#restaurants-page" class="nav-link">Restoranlar</a><a href="#offers-page" class="nav-link">Aksiyalar</a></div>
+      <div class="footer-links"><h4>Yordam</h4><a href="#contact-page" class="nav-link">FAQ</a><a href="#contact-page" class="nav-link">Aloqa</a><a href="#">Maxfiylik</a><a href="#">Shartlar</a></div>
+      <div class="footer-links"><h4>Kategoriyalar</h4><a href="#foods-page" class="nav-link category-link" data-category="Pizza">Pizza</a><a href="#foods-page" class="nav-link category-link" data-category="Burger">Burger</a><a href="#foods-page" class="nav-link category-link" data-category="Lavash">Lavash</a><a href="#foods-page" class="nav-link category-link" data-category="Sushi">Sushi</a></div>
+    </div>
+    <div class="footer-bottom"><p>&copy; 2026 TezTaom. Barcha huquqlar himoyalangan.</p></div>
+  </footer>
+
+  <button id="scrollTop" class="scroll-top"><i class="fas fa-chevron-up"></i></button>
+
+  <script src="script.js"></script>
+</body>
+</html>
